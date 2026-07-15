@@ -88,6 +88,11 @@ __attribute__((visibility("hidden")))
 }
 
 - (BOOL) hook_prefersPointerLocked {
+    // When keymapping is off, honor the app's pointer lock (native iPad mouse look).
+    // When keymapping is on, force unlocked so PlayCover touch/camera mapping works.
+    if (![[PlaySettings shared] keymapping]) {
+        return [self hook_prefersPointerLocked];
+    }
     return false;
 }
 
@@ -157,8 +162,8 @@ __attribute__((visibility("hidden")))
     return NO;
 }
 
-- (void) hook_setCurrentSubscription:(VSSubscription *)currentSubscription {
-    // do nothing
+- (void) hook_setCurrentSubscription:(id)currentSubscription {
+    // do nothing (VSSubscription unavailable on some Mac Catalyst SDKs)
 }
 
 - (NSString *)hook_stringByReplacingOccurrencesOfRegularExpressionPattern:(NSString *)pattern
