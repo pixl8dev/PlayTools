@@ -88,10 +88,11 @@ __attribute__((visibility("hidden")))
 }
 
 - (BOOL) hook_prefersPointerLocked {
-    // When keymapping is off, honor the app's pointer lock (native iPad mouse look).
-    // When keymapping is on, force unlocked so PlayCover touch/camera mapping works.
+    // Keymapping mode needs an unlocked pointer for free-cursor touch simulation.
+    // Native mode (keymapping off): force pointer-lock support so games like Minecraft
+    // can use iPadOS mouse look / relative mouse without PlayCover eating the lock.
     if (![[PlaySettings shared] keymapping]) {
-        return [self hook_prefersPointerLocked];
+        return YES;
     }
     return false;
 }
