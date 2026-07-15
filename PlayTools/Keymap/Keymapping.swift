@@ -107,10 +107,11 @@ class Keymapping {
             let map = try PropertyListDecoder().decode(KeymappingData.self, from: data)
             return map
         } catch {
-            print("[PlayTools] Keymapping decode failed.\n%@")
+            print("[PlayTools] Keymapping decode failed for \(path.lastPathComponent): \(error)")
+            // Do not overwrite existing files with an empty map — that destroyed community keymaps
+            // missing optional fields like keyName.
+            return KeymappingData(bundleIdentifier: bundleIdentifier)
         }
-
-        return resetKeymap(path: path)
     }
 
     private func setKeymap(path: URL, map: KeymappingData) {
